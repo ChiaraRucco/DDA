@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDA Organizational Structure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #718096;
+        }
+        
+        /* Executive Summary Section */
+        .executive-summary {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-left: 5px solid #667eea;
+            padding: 30px;
+            margin-bottom: 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .executive-summary h2 {
+            font-size: 1.8em;
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+        
+        .executive-summary p {
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+        
+        .layers-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .layer-summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .layer-summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .layer-summary-card .layer-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .layer-summary-card .layer-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .layer-summary-card .layer-desc {
+            font-size: 0.95em;
+            color: #718096;
+            line-height: 1.5;
+        }
+        
+        .layer-section {
+            margin-bottom: 50px;
+        }
+        
+        .layer-header {
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .layer-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 8px;
+        }
+        
+        .layer-header .description {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        .org-level {
+            margin-bottom: 40px;
+        }
+        
+        .level-title {
+            font-size: 1.4em;
+            color: #4a5568;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .cdo-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 0 auto 40px;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .cdo-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+        
+        .cdo-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .cdo-name {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .pillars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .pillar-card {
+            background: #f7fafc;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .pillar-header {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .pillar-code {
+            font-size: 1.1em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+        
+        .pillar-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .pillar-lead-box {
+            background: #4299e1;
+            color: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        
+        .pillar-lead-box:hover {
+            transform: scale(1.05);
+            background: #3182ce;
+        }
+        
+        .pillar-lead-box .role {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .pillar-lead-box .name {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+        
+        .reporting-tree {
+            padding: 20px;
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .reporting-tree::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #cbd5e0;
+        }
+        
+        .staff-box {
+            background: white;
+            border: 2px solid #4299e1;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        
+        .staff-box:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+            border-color: #2b6cb0;
+        }
+        
+        .staff-box::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            width: 20px;
+            height: 2px;
+            background: #cbd5e0;
+        }
+        
+        .staff-box .role {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+        
+        .staff-box .name {
+            color: #4a5568;
+            font-size: 0.95em;
+        }
+        
+        /* Sub-team container for nested reporting */
+        .sub-team {
+            margin-left: 40px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .sub-team::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        
+        /* Junior Staff Variation */
+        .junior-box {
+            background: #e6f2ff;
+            border: 2px solid #90cdf4;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        
+        .junior-box:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(144, 205, 244, 0.3);
+            background: #d6ebff;
+        }
+        
+        .junior-box::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            width: 20px;
+            height: 2px;
+            background: #e2e8f0;
+        }
+        
+        .junior-box .role {
+            font-weight: bold;
+            color: #2c5282;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+        
+        .junior-box .name {
+            color: #2c5282;
+            font-size: 0.95em;
+        }
+        
+        /* Consultant Variation */
+        .consultant-box {
+            background: #fff5f0;
+            border: 2px dashed #ed8936;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        
+        .consultant-box:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(237, 137, 54, 0.3);
+            background: #ffe8df;
+        }
+        
+        .consultant-box::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            width: 20px;
+            height: 2px;
+            background: #e2e8f0;
+        }
+        
+        .consultant-box .role {
+            font-weight: bold;
+            color: #c05621;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+        
+        .consultant-box .name {
+            color: #9c4221;
+            font-size: 0.95em;
+        }
+        
+        .consultant-box .dedication {
+            font-size: 0.8em;
+            color: #c05621;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .staff-box .project-info {
+            font-size: 0.85em;
+            color: #4299e1;
+            margin-top: 8px;
+            font-style: italic;
+            font-weight: 600;
+        }
+        
+        .legend {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-box {
+            width: 40px;
+            height: 24px;
+            border-radius: 4px;
+            border: 2px solid;
+        }
+        
+        .legend-box.staff {
+            border-color: #4299e1;
+            background: white;
+        }
+        
+        .legend-box.junior {
+            border-color: #90cdf4;
+            background: #e6f2ff;
+        }
+        
+        .legend-box.consultant {
+            border-color: #ed8936;
+            background: #fff5f0;
+            border-style: dashed;
+        }
+        
+        .legend-label {
+            font-size: 0.95em;
+            color: #2d3748;
+            font-weight: 600;
+        }
+        
+        .projects-section {
+            padding: 20px;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .project-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            border-color: #cbd5e0;
+        }
+        
+        .project-card.cross {
+            background: linear-gradient(135deg, #fff5f5 0%, #fffaf0 100%);
+            border: 2px solid #fc8181;
+        }
+        
+        .cross-icon {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #fc8181;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        
+        .project-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .project-lead {
+            font-size: 0.95em;
+            color: #4a5568;
+            margin-bottom: 12px;
+        }
+        
+        .project-pillars {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .pillar-tag {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .tag-ddam {
+            background: #4299e1;
+        }
+        
+        .tag-ddas {
+            background: #48bb78;
+        }
+        
+        .tag-ddai {
+            background: #9f7aea;
+        }
+        
+        .best-practice-section {
+            padding: 20px;
+        }
+        
+        .best-practice-section p {
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+        
+        .best-practice-section strong {
+            color: #2d3748;
+        }
+        
+        .best-practice-section h3 {
+            margin-top: 30px;
+            margin-bottom: 20px;
+            color: #c05621;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .option-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .option-card.recommended {
+            border-color: #48bb78;
+            background: linear-gradient(135deg, #f0fff4 0%, #c6f6d5 100%);
+        }
+        
+        .option-card.not-recommended {
+            border-color: #fc8181;
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+        }
+        
+        .option-header {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .option-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        
+        .badge-recommended {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .badge-cost-effective {
+            background: #4299e1;
+            color: white;
+        }
+        
+        .badge-not-recommended {
+            background: #fc8181;
+            color: white;
+        }
+        
+        .option-details strong {
+            display: block;
+            color: #2d3748;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 1em;
+        }
+        
+        .option-details p {
+            color: #4a5568;
+            line-height: 1.6;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+        
+        .communities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .community-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .community-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            border-color: #c05621;
+        }
+        
+        .community-card .icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .community-card .title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .community-card .desc {
+            font-size: 0.9em;
+            color: #718096;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DDA Organizational Structure</h1>
+            <div class="subtitle">Data & AI Team</div>
+        </div>
+        
+        <!-- Executive Summary -->
+        <div class="executive-summary">
+            <h2>Executive Summary: Three-Layer Operating Model</h2>
+            <p>
+                The DDA organizational structure operates as a <strong>matrix organization</strong> with three distinct but complementary layers. This design separates management accountability, project delivery, and technical standards to enable both focused execution and cross-functional collaboration.
+            </p>
+            <p>
+                Each layer serves a specific purpose: <strong>Layer 1</strong> establishes clear reporting lines and career development paths through functional pillars; <strong>Layer 2</strong> enables flexible resource allocation across business initiatives through project teams; and <strong>Layer 3</strong> ensures consistency and quality through communities of practice that define standards and boundaries between disciplines.
+            </p>
+            <p>
+                This approach balances functional excellence with organizational agility, allowing team members to have clear managers while working fluidly across projects and contributing to technical standards that transcend organizational boundaries.
+            </p>
+            
+            <div class="layers-overview">
+                <div class="layer-summary-card">
+                    <div class="layer-number">Layer 1</div>
+                    <div class="layer-name">Managerial Structure</div>
+                    <div class="layer-desc">Defines reporting lines, accountability, performance management, and career development through functional pillars (DDAM, DDAS, DDAI)</div>
+                </div>
+                
+                <div class="layer-summary-card">
+                    <div class="layer-number">Layer 2</div>
+                    <div class="layer-name">Project-Based Organization</div>
+                    <div class="layer-desc">Enables cross-functional collaboration through project teams that draw resources from multiple pillars to deliver business outcomes</div>
+                </div>
+                
+                <div class="layer-summary-card">
+                    <div class="layer-number">Layer 3</div>
+                    <div class="layer-name">Best Practice Leadership</div>
+                    <div class="layer-desc">Establishes technical standards, tooling decisions, and role boundaries through communities of practice that span all pillars</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Layer 1: Managerial Structure -->
+        <div class="layer-section">
+            <div class="layer-header">
+                <h2>Layer 1: Managerial Structure</h2>
+                <div class="description">Permanent reporting lines for career development, performance management, and strategic direction</div>
+            </div>
+            
+            <div class="org-level">
+                <div class="cdo-box">
+                    <div class="cdo-title">Chief Data Officer</div>
+                    <div class="cdo-name">Jennifer Martinez</div>
+                </div>
+                
+                <h2 class="level-title">Three Functional Pillars</h2>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-box staff"></div>
+                        <span class="legend-label">Staff</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box junior"></div>
+                        <span class="legend-label">Junior Staff</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box consultant"></div>
+                        <span class="legend-label">Consultant</span>
+                    </div>
+                </div>
+                
+                <div class="pillars-container">
+                    <!-- DDAM Pillar -->
+                    <div class="pillar-card">
+                        <div class="pillar-header">
+                            <div class="pillar-code">DDAM</div>
+                            <div class="pillar-title">Data Management</div>
+                        </div>
+                        
+                        <div class="pillar-lead-box">
+                            <div class="role">Pillar Lead</div>
+                            <div class="name">Marcus Chen</div>
+                        </div>
+                        
+                        <div class="reporting-tree">
+                            <!-- Data Engineering Lead -->
+                            <div class="staff-box">
+                                <div class="role">Lead Data Engineer</div>
+                                <div class="name">Elena Rodriguez</div>
+                            </div>
+                            
+                            <div class="sub-team">
+                                <div class="staff-box">
+                                    <div class="role">Data Engineer</div>
+                                    <div class="name">Priya Sharma</div>
+                                </div>
+                                
+                                <div class="junior-box">
+                                    <div class="role">Junior Data Engineer</div>
+                                    <div class="name">Lisa Chang</div>
+                                </div>
+                                
+                                <div class="consultant-box">
+                                    <div class="role">Consultant - Data Engineer</div>
+                                    <div class="name">Mike Johnson</div>
+                                </div>
+                            </div>
+                            
+                            <!-- BI Engineering Lead -->
+                            <div class="staff-box">
+                                <div class="role">Lead BI Engineer</div>
+                                <div class="name">David Kim</div>
+                            </div>
+                            
+                            <div class="sub-team">
+                                <div class="staff-box">
+                                    <div class="role">Senior BI Engineer</div>
+                                    <div class="name">Sophie Laurent</div>
+                                </div>
+                                
+                                <div class="staff-box">
+                                    <div class="role">BI Engineer</div>
+                                    <div class="name">Carlos Mendoza</div>
+                                </div>
+                                
+                                <div class="junior-box">
+                                    <div class="role">BI Developer</div>
+                                    <div class="name">Aisha Johnson</div>
+                                </div>
+                                
+                                <div class="consultant-box">
+                                    <div class="role">Consultant - BI Engineer</div>
+                                    <div class="name">Tom Anderson</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Data Visualization Lead -->
+                            <div class="staff-box">
+                                <div class="role">Lead Data Visualization Expert</div>
+                                <div class="name">Olivia Santos</div>
+                            </div>
+                            
+                            <div class="sub-team">
+                                <div class="junior-box">
+                                    <div class="role">Data Visualization Designer</div>
+                                    <div class="name">James Lee</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Data Architecture Lead -->
+                            <div class="staff-box">
+                                <div class="role">Lead Data Architect</div>
+                                <div class="name">Robert Zhang</div>
+                            </div>
+                            
+                            <div class="sub-team">
+                                <div class="consultant-box">
+                                    <div class="role">Consultant - Data Architect</div>
+                                    <div class="name">Carlos Mendez</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- DDAS Pillar -->
+                    <div class="pillar-card">
+                        <div class="pillar-header">
+                            <div class="pillar-code">DDAS</div>
+                            <div class="pillar-title">Data Strategy & Governance</div>
+                        </div>
+                        
+                        <div class="pillar-lead-box">
+                            <div class="role">Pillar Lead</div>
+                            <div class="name">Dr. Amanda Foster</div>
+                        </div>
+                        
+                        <div class="reporting-tree">
+                            <!-- Data Governance Lead -->
+                            <div class="staff-box">
+                                <div class="role">Lead Data Governance Manager</div>
+                                <div class="name">Dr. Yuki Tanaka</div>
+                            </div>
+                            
+                            <div class="sub-team">
+                                <div class="junior-box">
+                                    <div class="role">Data Quality Analyst</div>
+                                    <div class="name">Sophie Chen</div>
+                                </div>
+                                
+                                <div class="consultant-box">
+                                    <div class="role">Consultant - Data Governance</div>
+                                    <div class="name">Ahmed Hassan</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Data Governance Specialist - reports directly to pillar lead -->
+                            <div class="staff-box">
+                                <div class="role">Data Governance Specialist</div>
+                                <div class="name">Patricia Valdez</div>
+                                <div class="project-info">Dedicated Project Lead: GDPR Compliance (100%)</div>
+                            </div>
+                            
+                            <div class="sub-team">
+                                <div class="consultant-box">
+                                    <div class="role">Consultant - Data Privacy Expert</div>
+                                    <div class="name">Isabella Martinez</div>
+                                    <div class="dedication">(100% dedicated)</div>
+                                </div>
+                                
+                                <div class="consultant-box">
+                                    <div class="role">Consultant - Compliance Specialist</div>
+                                    <div class="name">Klaus Weber</div>
+                                    <div class="dedication">(100% dedicated)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- DDAI Pillar -->
+                    <div class="pillar-card">
+                        <div class="pillar-header">
+                            <div class="pillar-code">DDAI</div>
+                            <div class="pillar-title">AI and Advanced Analytics</div>
+                        </div>
+                        
+                        <div class="pillar-lead-box">
+                            <div class="role">Pillar Lead</div>
+                            <div class="name">Dr. Raj Patel</div>
+                        </div>
+                        
+                        <div class="reporting-tree">
+                            <!-- ML Engineering Lead -->
+                            <div class="staff-box">
+                                <div class="role">Lead ML Engineer</div>
+                                <div class="name">Dr. Amira Hassan</div>
+                            </div>
+                            
+                            <div class="sub-team">
+                                <div class="junior-box">
+                                    <div class="role">Junior ML Engineer</div>
+                                    <div class="name">Olivia Chen</div>
+                                </div>
+                                
+                                <div class="junior-box">
+                                    <div class="role">Junior ML Engineer</div>
+                                    <div class="name">Kevin Park</div>
+                                </div>
+                                
+                                <div class="consultant-box">
+                                    <div class="role">Consultant - ML Engineer</div>
+                                    <div class="name">Lucas Schmidt</div>
+                                </div>
+                            </div>
+                            
+                            <!-- MLOps Lead -->
+                            <div class="staff-box">
+                                <div class="role">Lead MLOps Engineer</div>
+                                <div class="name">Marcus Williams</div>
+                            </div>
+                            
+                            <div class="sub-team">
+                                <div class="consultant-box">
+                                    <div class="role">Consultant - MLOps</div>
+                                    <div class="name">Daniel Kowalski</div>
+                                </div>
+                            </div>
+                            
+                            <!-- AI Research -->
+                            <div class="staff-box">
+                                <div class="role">AI Research Scientist</div>
+                                <div class="name">Rafael Santos</div>
+                            </div>
+                            
+                            <div class="sub-team">
+                                <div class="junior-box">
+                                    <div class="role">Junior Data Scientist</div>
+                                    <div class="name">Maya Gupta</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Layer 2: Project-Based Organization -->
+        <div class="layer-section">
+            <div class="layer-header">
+                <h2>Layer 2: Project-Based Organization</h2>
+                <div class="description">Cross-functional teams for business initiative delivery</div>
+            </div>
+            
+            <div class="projects-section">
+                <p style="font-size: 1.05em; line-height: 1.7; color: #4a5568; margin-bottom: 30px;">
+                    Team members contribute to <strong>project teams</strong> that cut across pillar boundaries. Projects can be single-pillar or cross-pillar, with dedicated project leads coordinating work and reporting progress to stakeholders. Individuals maintain their reporting line to their functional pillar lead while executing project work.
+                </p>
+                
+                <h3 style="color: #2d3748; margin-top: 30px; margin-bottom: 15px; font-size: 1.5em;">Single-Pillar Projects</h3>
+                <p style="font-size: 0.95em; color: #718096; margin-bottom: 20px;">
+                    Projects executed primarily within one functional pillar, leveraging specialized domain expertise.
+                </p>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-title">Data Lake Modernization</div>
+                        <div class="project-lead">Project Lead: Elena Rodriguez</div>
+                        <div class="project-pillars">
+                            <span class="pillar-tag tag-ddam">DDAM</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-title">Real-Time Streaming Infrastructure</div>
+                        <div class="project-lead">Project Lead: James Wilson</div>
+                        <div class="project-pillars">
+                            <span class="pillar-tag tag-ddam">DDAM</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-title">Executive Dashboard Suite</div>
+                        <div class="project-lead">Project Lead: David Kim</div>
+                        <div class="project-pillars">
+                            <span class="pillar-tag tag-ddas">DDAS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-title">Data Catalog & Governance Platform</div>
+                        <div class="project-lead">Project Lead: Dr. Yuki Tanaka</div>
+                        <div class="project-pillars">
+                            <span class="pillar-tag tag-ddas">DDAS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-title">Customer Churn Prediction</div>
+                        <div class="project-lead">Project Lead: Thomas Mueller</div>
+                        <div class="project-pillars">
+                            <span class="pillar-tag tag-ddai">DDAI</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-title">Predictive Analytics Suite</div>
+                        <div class="project-lead">Project Lead: Dr. Amira Hassan</div>
+                        <div class="project-pillars">
+                            <span class="pillar-tag tag-ddai">DDAI</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="color: #c05621; margin-top: 50px; margin-bottom: 15px; font-size: 1.5em;">Cross-Pillar Projects</h3>
+                <p style="font-size: 0.95em; color: #718096; margin-bottom: 20px;">
+                    Complex initiatives requiring collaboration across multiple pillars, combining diverse capabilities to deliver integrated solutions.
+                </p>
+                <div class="projects-grid">
+                    <div class="project-card cross">
+                        <span class="cross-icon">CROSS-PILLAR</span>
+                        <div class="project-title">Customer 360 Platform</div>
+                        <div class="project-lead">Project Lead: Robert Zhang</div>
+                        <div class="project-pillars">
+                            <span class="pillar-tag tag-ddam">DDAM</span>
+                            <span class="pillar-tag tag-ddas">DDAS</span>
+                            <span class="pillar-tag tag-ddai">DDAI</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card cross">
+                        <span class="cross-icon">CROSS-PILLAR</span>
+                        <div class="project-title">Data Mesh Implementation</div>
+                        <div class="project-lead">Project Lead: Robert Zhang</div>
+                        <div class="project-pillars">
+                            <span class="pillar-tag tag-ddam">DDAM</span>
+                            <span class="pillar-tag tag-ddas">DDAS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card cross">
+                        <span class="cross-icon">CROSS-PILLAR</span>
+                        <div class="project-title">Responsible AI Framework</div>
+                        <div class="project-lead">Project Lead: Dr. Yuki Tanaka</div>
+                        <div class="project-pillars">
+                            <span class="pillar-tag tag-ddas">DDAS</span>
+                            <span class="pillar-tag tag-ddai">DDAI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Layer 3: Best Practice Leadership -->
+        <div class="layer-section">
+            <div class="layer-header">
+                <h2>Layer 3: Best Practice Leadership</h2>
+                <div class="description">Cross-functional governance for standards, patterns, and interface boundaries</div>
+            </div>
+            
+            <div class="best-practice-section">
+                <p>
+                    Technical excellence and consistency are maintained through <strong>Communities of Practice</strong>, where practitioners from all three pillars collaborate to establish standards, select tooling, and define interface boundaries between roles (such as where Data Engineering responsibilities end and BI Engineering begins).
+                </p>
+                
+                <p>
+                    Unlike Layer 1 (which defines who manages whom) and Layer 2 (which defines who works on what), Layer 3 defines <em>how</em> work should be done and establishes the technical contracts between different disciplines. This ensures consistency while respecting the autonomy of each pillar.
+                </p>
+                
+                <h3>Three Leadership Model Options</h3>
+                
+                <h4 style="margin-top: 30px; margin-bottom: 20px; color: #c05621;">Three Organizational Models:</h4>
+                
+                <div class="options-grid">
+                    <!-- Option A - Recommended -->
+                    <div class="option-card recommended">
+                        <div class="option-header">Option A: Pillar Leads as Community Facilitators</div>
+                        <span class="option-badge badge-recommended">RECOMMENDED</span>
+                        
+                        <div class="option-details">
+                            <strong>Structure:</strong>
+                            <p>3 people (Marcus Chen, Dr. Amanda Foster, Dr. Raj Patel)</p>
+                            
+                            <strong>Role:</strong>
+                            <p>Each pillar lead facilitates communities in their domain</p>
+                            
+                            <strong>Pros:</strong>
+                            <p>✅ No additional headcount<br>
+                            ✅ Deep domain expertise directly applied<br>
+                            ✅ Strong connection between standards and delivery<br>
+                            ✅ Clear accountability for both team performance and technical quality</p>
+                            
+                            <strong>Cons:</strong>
+                            <p>❌ Potential conflict between delivery pressure and standards rigor<br>
+                            ❌ Requires effective time management for dual responsibilities</p>
+                            
+                            <strong>Headcount:</strong>
+                            <p>0 additional (dual role for existing leads)</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Option B -->
+                    <div class="option-card">
+                        <div class="option-header">Option B: Single Best Practice Lead</div>
+                        <span class="option-badge badge-cost-effective">Alternative for teams 40+</span>
+                        
+                        <div class="option-details">
+                            <strong>Structure:</strong>
+                            <p>1 dedicated person reporting to CDO</p>
+                            
+                            <strong>Role:</strong>
+                            <p>Facilitates all communities of practice as neutral coordinator</p>
+                            
+                            <strong>Pros:</strong>
+                            <p>✅ Consistent standards across all domains<br>
+                            ✅ Neutral facilitator without delivery conflicts<br>
+                            ✅ Full-time focus on best practices and standards<br>
+                            ✅ Clear single point of accountability</p>
+                            
+                            <strong>Cons:</strong>
+                            <p>❌ Requires 1 senior FTE investment<br>
+                            ❌ May lack deep technical expertise in all domains<br>
+                            ❌ Risk of becoming coordination overhead<br>
+                            ❌ Single point of failure</p>
+                            
+                            <strong>Headcount:</strong>
+                            <p>+1 senior person</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Option C -->
+                    <div class="option-card not-recommended">
+                        <div class="option-header">Option C: Multiple BP Leads by Discipline</div>
+                        <span class="option-badge badge-not-recommended">NOT RECOMMENDED</span>
+                        
+                        <div class="option-details">
+                            <strong>Structure:</strong>
+                            <p>4-6 dedicated people (full or part-time) by technical discipline</p>
+                            
+                            <strong>Role:</strong>
+                            <p>One lead per major discipline (Data Eng, BI/Viz, Governance, AI/ML, etc.)</p>
+                            
+                            <strong>Pros:</strong>
+                            <p>✅ Deep expertise in each specific discipline<br>
+                            ✅ Distributed workload across specialists</p>
+                            
+                            <strong>Cons:</strong>
+                            <p>❌ Requires 2-3 additional FTEs<br>
+                            ❌ High coordination overhead between leads<br>
+                            ❌ Risk of fragmented or conflicting standards<br>
+                            ❌ Unclear accountability when standards overlap<br>
+                            ❌ Disciplines don't align perfectly with pillars</p>
+                            
+                            <strong>Headcount:</strong>
+                            <p>+2-3 FTE</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 40px; margin-bottom: 15px; color: #c05621;">Eight (or more) Communities of Practice</h3>
+                <div class="communities-grid">
+                    <div class="community-card">
+                        <div class="icon">🔧</div>
+                        <div class="title">Data Engineering</div>
+                        <div class="desc">Pipelines, ETL/ELT patterns, data infrastructure</div>
+                    </div>
+                    
+                    <div class="community-card">
+                        <div class="icon">📊</div>
+                        <div class="title">BI Engineering</div>
+                        <div class="desc">Reporting frameworks, dashboard standards</div>
+                    </div>
+                    
+                    <div class="community-card">
+                        <div class="icon">📈</div>
+                        <div class="title">Data Visualization</div>
+                        <div class="desc">Visual design, UX patterns, storytelling</div>
+                    </div>
+                    
+                    <div class="community-card">
+                        <div class="icon">🏛️</div>
+                        <div class="title">Data Architecture</div>
+                        <div class="desc">Modeling patterns, system design</div>
+                    </div>
+                    
+                    <div class="community-card">
+                        <div class="icon">⚖️</div>
+                        <div class="title">Data Governance</div>
+                        <div class="desc">Policies, compliance, data quality</div>
+                    </div>
+                    
+                    <div class="community-card">
+                        <div class="icon">🤖</div>
+                        <div class="title">AI/ML Models</div>
+                        <div class="desc">Model development, evaluation, validation</div>
+                    </div>
+                    
+                    <div class="community-card">
+                        <div class="icon">🔄</div>
+                        <div class="title">MLOps</div>
+                        <div class="desc">ML pipelines, deployment, monitoring</div>
+                    </div>
+                    
+                    <div class="community-card">
+                        <div class="icon">🔐</div>
+                        <div class="title">Data Security</div>
+                        <div class="desc">Access control, encryption, compliance</div>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 30px; font-style: italic; color: #4a5568;">
+                    <strong>Key Responsibilities:</strong> Each community defines standards, tooling, and most importantly the <strong>interface boundaries</strong> between adjacent roles.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
